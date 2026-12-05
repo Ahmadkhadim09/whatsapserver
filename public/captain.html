@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#07111f"><link rel="manifest" href="/captain-manifest.json"><title>وصلني الآن | بوابة الكابتن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/captain-designs.css?v=1" rel="stylesheet">
+  <style>
+    .demo-banner{margin:20px 0 0;padding:13px 15px;border:1px solid #ffb75f66;border-radius:14px;background:#ffb75f12;color:#ffd08d;font-size:11px;line-height:1.8}.demo-banner strong{color:#fff0c7;display:block;margin-bottom:3px}
+    :root{--bg:#07111f;--panel:#0f1d2e;--panel-2:#14283e;--line:#29445f;--text:#f5f8ff;--muted:#9cafc5;--cyan:#48d9d1;--green:#65dfa0;--orange:#ffb75f;--red:#ff7d7d;--shadow:0 22px 70px #0005}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#173b53 0,#07111f 40%,#050b14 100%);color:var(--text);font-family:Cairo,Tahoma,sans-serif}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{width:min(1180px,100%);margin:auto;padding:22px 18px 48px}.bar{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line);padding-bottom:17px}.brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),#2876b9);color:#071521;font-size:21px;font-weight:800}.brand strong{display:block;font-size:16px}.brand small{display:block;color:var(--muted);font-size:10px}.live{display:flex;align-items:center;gap:8px;color:var(--green);font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px #65dfa01c}.login{min-height:calc(100vh - 100px);display:grid;place-items:center}.login-card{width:min(440px,100%);padding:31px;border:1px solid var(--line);background:#0f1d2eee;border-radius:24px;box-shadow:var(--shadow)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.04em}.login h1{margin:16px 0 7px;font-size:27px}.muted{color:var(--muted);font-size:12px;line-height:1.9}.label{display:block;color:var(--muted);font-size:11px;margin-top:17px}.input{width:100%;margin-top:7px;padding:12px 13px;border:1px solid #31516e;border-radius:12px;background:#091727;color:var(--text);outline:0}.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #48d9d11c}.primary{width:100%;margin-top:21px;padding:12px 15px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#2b8eb8);color:#061522;font-weight:800}.entry-actions{display:grid;gap:10px}.entry-actions .primary{margin-top:4px}.hint{text-align:center;color:#71869d;font-size:10px;margin-top:13px}.error{text-align:center;color:var(--red);font-size:11px;min-height:18px;margin-top:10px}.head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:34px 0 23px}.head h1{margin:6px 0;font-size:29px}.head p{margin:0;color:var(--muted);font-size:12px}.head-actions{display:flex;gap:8px;align-items:center}.availability{padding:9px 13px;border-radius:12px;border:1px solid #65dfa055;background:#65dfa012;color:var(--green);font-size:11px}.ghost{padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px}.ghost:hover{border-color:var(--cyan);color:var(--text)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:24px}.metric{padding:19px;border:1px solid var(--line);border-radius:18px;background:#0f1d2edb}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;margin-top:9px;font-size:26px;color:var(--text)}.metric small{color:var(--muted);font-size:10px}.metric.balance strong{color:var(--cyan)}.metric.net strong{color:var(--green)}.metric.fees strong{color:var(--orange)}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:14px}.panel{border:1px solid var(--line);border-radius:18px;background:#0f1d2edb;padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px}.panel h2{font-size:17px;margin:0 0 4px}.panel-head p{margin:0;color:var(--muted);font-size:11px}.count{border:1px solid #48d9d14a;background:#48d9d111;color:var(--cyan);border-radius:99px;padding:5px 9px;font-size:10px;white-space:nowrap}.empty{text-align:center;padding:43px 17px;border:1px dashed #31516e;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.9}.empty strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}.rows{display:grid;gap:9px}.row{padding:13px;border:1px solid #29445f;border-radius:13px;background:#0a1727}.row-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.row-title{font-weight:700;font-size:12px}.row-date{color:var(--muted);font-size:10px}.row-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:12px;color:var(--text);font-size:11px}.row-main .arrow{color:var(--cyan);font-size:16px}.row-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;padding-top:10px;border-top:1px solid #213a53;color:var(--muted);font-size:10px}.settlement-summary{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid #65dfa055;border-radius:12px;background:#65dfa012;color:var(--green);font-size:12px;font-weight:700;text-align:center;line-height:1.8}.settlement-summary .check{display:grid;place-items:center;width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:#65dfa01f;color:var(--green);font-size:15px}.settlement-summary .summary-text{display:block}.tag{padding:5px 8px;border-radius:8px;background:#091727}.tag.green{color:var(--green)}.tag.orange{color:var(--orange)}.ledger{max-height:480px;overflow:auto}.ledger .row{display:grid;grid-template-columns:1fr auto;gap:8px}.ledger-title{font-size:11px;font-weight:600}.ledger-note{display:block;margin-top:3px;color:var(--muted);font-size:10px}.ledger-amount{text-align:left;font-size:12px;font-weight:700}.credit{color:var(--green)}.debit{color:var(--orange)}.ledger-date{grid-column:1/-1;color:#7890a7;font-size:9px}.footer{margin-top:24px;text-align:center;color:#698099;font-size:10px}.loading{color:var(--muted);font-size:12px;padding:25px;text-align:center}.status{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:11px}.status .dot{width:7px;height:7px}.currency{font-size:10px;color:var(--muted);margin-right:4px}.topup-cards{margin:0 0 24px;background:linear-gradient(135deg,#182d40,#0b1726);border-color:#f6c84c66}.card-notification{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #f6c84c22}.card-notification:first-child{border-top:0}.card-title{font-weight:700;font-size:12px}.card-note{display:block;color:var(--muted);font-size:10px;margin-top:4px}.card-value{color:#ffe493;font-weight:800;white-space:nowrap}.redeem-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:16px}.redeem-form .label{flex:1;min-width:220px;margin-top:0}.redeem-form .primary{width:auto;min-width:150px;margin-top:0}.card-status-issued{color:var(--orange)}.card-status-redeemed{color:var(--green)}.card-status-void{color:var(--red)}@media(max-width:820px){.grid{grid-template-columns:1fr}}@media(max-width:620px){.shell{padding:15px 12px 35px}.bar{align-items:flex-start}.head{align-items:flex-start;flex-direction:column}.head-actions{width:100%;justify-content:space-between}.metrics{gap:8px}.metric{padding:14px 11px}.metric strong{font-size:20px}.metric small{font-size:9px}.row-main{grid-template-columns:1fr;gap:4px}.row-main .arrow{display:none}.row-main div:nth-child(3){color:var(--muted)}.login-card{padding:24px 19px}.redeem-form{display:block}.redeem-form .primary{width:100%;margin-top:10px}}
+  </style>
+  <style>
+    body{position:relative;isolation:isolate}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle at 78% 15%,rgba(72,217,209,.22),transparent 18%),url('./aljarah-logo-mark-clean.webp') 78% 15%/330px no-repeat;opacity:.11;filter:drop-shadow(0 0 30px rgba(72,217,209,.3))}body:after{content:"";position:fixed;right:7%;top:3%;width:330px;height:330px;border:2px solid rgba(98,223,153,.28);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;pointer-events:none;z-index:-1;filter:drop-shadow(0 0 18px rgba(98,223,153,.28));animation:captain-orbit 6s linear infinite;will-change:transform}@keyframes captain-orbit{to{transform:rotate(360deg)}}.shell{position:relative;z-index:1}.panel,.metric,.login-card{backdrop-filter:blur(13px)}.topup-cards{position:relative;overflow:hidden}.topup-cards:before{content:"";position:absolute;right:-45px;top:-70px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,rgba(72,217,209,.24),transparent 63%),url('./aljarah-logo-mark-clean.webp') center/135px no-repeat;opacity:.22;filter:drop-shadow(0 0 22px rgba(72,217,209,.25));pointer-events:none}.topup-cards>*{position:relative;z-index:1}
+  </style>
+  <style>
+    .bar{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,rgba(7,17,31,.98),rgba(7,17,31,.86),transparent);backdrop-filter:blur(10px);padding-top:10px}.panel,.metric,.login-card{box-shadow:0 12px 36px rgba(0,0,0,.2)}.head-actions{flex-wrap:wrap}.panel-head{border-bottom:1px solid rgba(41,68,95,.65);padding-bottom:12px}.rows{max-height:520px;overflow:auto;padding-left:2px}.ledger{border-top:1px solid rgba(41,68,95,.5);padding-top:6px}.primary,.ghost{transition:transform .15s,filter .15s}.primary:hover,.ghost:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    @media(max-width:620px){.bar{position:static}.brand strong{font-size:14px}.head h1{font-size:24px}.head-actions{width:100%}.head-actions>*{flex:1;text-align:center}.metrics{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.topup-cards{padding:16px}.card-notification{align-items:flex-start;flex-direction:column}.card-value{align-self:flex-end}}
+    .login-card{position:relative;overflow:hidden;border-color:rgba(72,217,209,.42);background:linear-gradient(145deg,rgba(22,48,69,.96),rgba(9,21,37,.97));box-shadow:0 0 0 1px rgba(72,217,209,.08),0 0 34px rgba(72,217,209,.16),0 26px 80px rgba(0,0,0,.48);transition:transform .2s ease,box-shadow .2s ease}.login-card:before{content:"";position:absolute;width:230px;height:230px;right:-95px;top:-115px;border-radius:50%;background:radial-gradient(circle,rgba(72,217,209,.36),transparent 67%);pointer-events:none}.login-card:after{content:"";position:absolute;width:180px;height:180px;left:-90px;bottom:-100px;border-radius:50%;background:radial-gradient(circle,rgba(255,183,95,.2),transparent 68%);pointer-events:none}.login-card>*{position:relative;z-index:1}.login-card:focus-within{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(72,217,209,.18),0 0 46px rgba(72,217,209,.28),0 28px 90px rgba(0,0,0,.52)}.login h1{letter-spacing:-.03em;text-shadow:0 0 18px rgba(72,217,209,.18)}.login-card .primary{box-shadow:0 10px 25px rgba(72,217,209,.2);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}.login-card .primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 14px 32px rgba(72,217,209,.32)}.login-card .input{background:rgba(5,15,27,.82);border-color:rgba(72,217,209,.34)}
+  </style>
+<style>
+.order-format-guide{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;align-items:start;margin:1rem 0;padding:1.25rem;border:1px solid rgba(72,217,209,.32);border-radius:22px;background:linear-gradient(135deg,rgba(22,61,82,.8),rgba(9,21,36,.95));box-shadow:0 18px 50px rgba(0,0,0,.2)}
+.order-format-guide .guide-badge{padding:.55rem .8rem;border-radius:999px;background:rgba(72,217,209,.14);color:#67e5dc;font-weight:800;white-space:nowrap}.order-format-guide h2{margin:.1rem 0 .45rem}.order-format-guide p{margin:.35rem 0;color:rgba(235,244,248,.78);line-height:1.7}.format-example{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.8rem 0}.format-example code,.format-example strong{padding:.65rem .85rem;border-radius:12px;background:rgba(0,0,0,.25);color:#fff}.format-example code{direction:rtl;font-size:1.05rem;color:#8ff1e8}.guide-steps{display:grid;gap:.45rem;margin:.7rem 0}.guide-steps span{color:#eaf7f6}.guide-steps b{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;margin-left:.35rem;border-radius:50%;background:#48d9d1;color:#06202b}.guide-note{font-size:.9rem!important;color:#ffd58a!important}@media(max-width:700px){.order-format-guide{grid-template-columns:1fr}.order-format-guide .guide-badge{justify-self:start}}
+
+    .topup-window{margin:0 0 24px;border:1px solid rgba(72,217,209,.45);background:linear-gradient(135deg,rgba(18,55,75,.96),rgba(10,23,39,.98));box-shadow:0 18px 55px rgba(0,0,0,.25)}
+    .topup-window .panel-head{border-bottom-color:rgba(72,217,209,.24)}
+    .topup-window .count{color:#ffe493;border-color:rgba(255,196,83,.35);background:rgba(255,196,83,.1)}
+    .topup-policy{display:grid;gap:10px;margin:13px 0;padding:13px 15px;border:1px solid rgba(255,125,125,.35);border-radius:14px;background:rgba(255,125,125,.08);color:#ffd5d5;font-size:11px;line-height:1.9}
+    .topup-policy strong{color:#fff0f0;font-size:12px}
+    .payment-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0;padding:14px;border:1px solid rgba(255,196,83,.28);border-radius:15px;background:rgba(255,196,83,.07)}
+    .payment-option{position:relative;padding:14px 12px 12px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(4,14,25,.42);transition:transform .16s ease,border-color .16s ease,background .16s ease}.payment-option:hover{transform:translateY(-2px);border-color:rgba(72,217,209,.55);background:rgba(72,217,209,.08)}
+    .payment-option strong{display:block;color:#ffe493;font-size:13px;margin-bottom:6px}.payment-option strong:before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;background:rgba(101,223,160,.16);color:var(--green);font-size:11px}
+    .payment-option span{display:block;color:#d9e4ec;font-size:11px;line-height:1.8}
+    .payment-help{margin:0;color:#a9c4d5;font-size:10px;line-height:1.8}.payment-help b{color:#ffe493}
+    .topup-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+    .topup-form .wide{grid-column:1/-1}
+    .topup-form .primary{margin-top:0;grid-column:1/-1}
+    @media(max-width:620px){.payment-box,.topup-form{grid-template-columns:1fr}.topup-form .wide{grid-column:auto}}
+.vehicle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.captain-tools{margin:0 0 24px;border-color:rgba(72,217,209,.42);background:linear-gradient(135deg,rgba(20,58,78,.86),rgba(9,21,36,.96));box-shadow:0 0 28px rgba(72,217,209,.1)}.captain-tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.captain-tool-grid button{width:100%;margin:0;min-height:46px}.install-ready{box-shadow:0 0 24px rgba(101,223,160,.35)!important}.support-form{display:grid;gap:8px}.support-form .primary{margin-top:12px}@media(max-width:620px){.vehicle-grid,.captain-tool-grid{grid-template-columns:1fr}}.v27-captain-mark img{width:100%;height:100%;object-fit:contain}.v27-captain-mark{font-size:13px;letter-spacing:-.08em;background:linear-gradient(135deg,#7effdf,#43c7ff 52%,#ffd36b)!important;color:#06131d!important;box-shadow:0 0 0 1px rgba(126,255,223,.55),0 0 22px rgba(72,223,176,.35),inset 0 0 12px rgba(255,255,255,.25)!important}
+.trip-time-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .7rem;border-radius:11px;background:rgba(72,217,209,.13);border:1px solid rgba(72,217,209,.42);color:var(--cyan);font-size:.9rem;font-weight:800;line-height:1.5}
+.trip-time-chip .chip-label{font-weight:700;opacity:.82}
+.row-time{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
+.rail-meta{margin-top:.5rem;color:var(--muted);font-size:.78rem;line-height:1.7}
+.wallet-reserve-row{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin-top:.7rem;padding-top:.65rem;border-top:1px solid rgba(41,68,95,.65);color:var(--muted);font-size:.72rem;line-height:1.6}
+.wallet-reserve-row b{color:var(--text);font-size:.78rem}
+.wallet-withdrawal-note{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(72,217,209,.25);border-radius:12px;background:rgba(72,217,209,.06);color:var(--muted);font-size:11px;line-height:1.8}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.guide-details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.7rem}
+.guide-details>summary::-webkit-details-marker{display:none}
+.guide-details>summary h2{margin:0}
+.guide-caret{margin-inline-start:auto;font-size:.8rem;color:var(--cyan);white-space:nowrap}
+.guide-details[open] .guide-caret::after{content:''}
+.guide-details[open]>summary .guide-caret{transform:rotate(180deg)}
+.guide-body{margin-top:.4rem}
+.guide-actions{display:flex;align-items:center;gap:.6rem;margin-top:.8rem}
+.guide-actions .hint{color:var(--muted);font-size:.75rem}
+#app:not(.account-open) .captain-account-item{display:none}
+#app:not(.account-open) .topup-window{display:block}
+.account-badge{margin-inline-start:.4rem;padding:.1rem .45rem;border-radius:999px;background:var(--orange);color:#0a1727;font-size:.7rem;font-weight:800}
+@media(max-width:620px){.trip-time-chip{font-size:.8rem}.head-actions{flex-wrap:wrap}}
+  </style>
+  <style id="captain-minimal-style">
+    #app.captain-minimal > :not(.captain-minimal-keep){display:none!important}
+    #app.captain-minimal > .captain-minimal-keep.captain-account-item{display:block!important}
+    #app.captain-minimal.captain-topup-open > .topup-window,
+    #app.captain-minimal.captain-topup-open > .topup-cards{display:block!important}
+    body.captain-minimal-page .bar{display:none!important}
+    body.captain-minimal-page:before,
+    body.captain-minimal-page:after{display:none!important}
+    #app.captain-minimal .head{align-items:center;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+    #app.captain-minimal .head .eyebrow,
+    #app.captain-minimal .head p,
+    #app.captain-minimal .head .availability,
+    #app.captain-minimal #captain-account-toggle{display:none!important}
+    #app.captain-minimal .head h1{font-size:clamp(1.15rem,4vw,1.55rem);margin:0}
+    #app.captain-minimal .head-actions{margin-inline-start:auto;gap:8px}
+    #app.captain-minimal .captain-minimal-balance{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;border:1px solid rgba(72,217,209,.35);background:linear-gradient(135deg,rgba(72,217,209,.10),rgba(15,29,46,.96))}
+    #app.captain-minimal .minimal-balance-copy span{display:block;color:var(--muted);font-size:.8rem}
+    #app.captain-minimal .minimal-balance-copy strong{display:block;margin-top:2px;font-size:clamp(1.7rem,7vw,2.35rem);line-height:1.1}
+    #app.captain-minimal .minimal-balance-copy strong b{font-weight:800}
+    #app.captain-minimal .minimal-balance-copy small{color:var(--muted);font-size:.9rem;font-weight:600}
+    #app.captain-minimal .minimal-balance-meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;color:var(--muted);font-size:.78rem;line-height:1.8;text-align:left}
+    #app.captain-minimal .minimal-balance-meta b{color:var(--text)}
+    #app.captain-minimal .captain-executed-card{padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(20,40,62,.92),rgba(15,29,46,.92))}
+    #app.captain-minimal .captain-executed-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    #app.captain-minimal .captain-executed-top strong{font-size:.95rem}
+    #app.captain-minimal .captain-executed-badge{padding:3px 9px;border-radius:999px;background:rgba(101,223,160,.14);color:var(--green);font-size:.7rem;font-weight:800}
+    #app.captain-minimal .captain-executed-route{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:1rem}
+    #app.captain-minimal .captain-executed-arrow{color:var(--cyan)}
+    #app.captain-minimal .captain-executed-meta{display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:9px;color:var(--muted);font-size:.75rem}
+    #app.captain-minimal #withdrawal-request-list{max-height:220px;overflow:auto}
+    #app.captain-minimal .withdrawal-request-panel .topup-form{grid-template-columns:1fr}
+    #app.captain-minimal .withdrawal-request-panel .topup-form .wide{grid-column:auto}
+    @media(max-width:620px){
+      #app.captain-minimal .captain-minimal-balance{align-items:flex-start;flex-direction:column}
+      #app.captain-minimal .minimal-balance-meta{text-align:right}
+      #app.captain-minimal .captain-executed-route{flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="bar">
+      <div class="brand"><span class="mark v27-captain-mark"><img src="/aljarah-logo-mark-clean.webp" alt="شعار وصلني الآن"></span><div><strong>وصلني الآن</strong><small>بوابة الكابتن الأساسية</small></div></div>
+      <div class="status"><span class="dot"></span><span>بيانات مباشرة من النظام</span></div>
+    </header>
+
+    <section id="entry" class="login">
+      <div class="login-card">
+        <div class="eyebrow">شبكة التشغيل</div>
+        <h1>دخول الكابتن</h1>
+        <p class="muted">اختر طريقة الدخول إلى شبكة التشغيل.</p>
+        <div class="entry-actions">
+          <button class="primary" id="entry-register" type="button">تسجيل كابتن جديد ذاتيًا</button>
+          <button class="primary" id="entry-login" type="button">تسجيل دخول الكابتن المسجل</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="registration" class="login hidden">
+      <form id="registration-form" class="login-card">
+        <div class="eyebrow">CAPTAIN REGISTRATION</div>
+        <h1>تسجيل كابتن جديد</h1>
+        <p class="muted">أدخل معلوماتك بنفسك. سيُرسل الطلب إلى الشركة للمراجعة، ولا يُنشأ الحساب أو يُفعّل الدخول قبل موافقة المالك.</p>
+        <label class="label">اسم الكابتن<input class="input" id="reg-name" autocomplete="name" required></label>
+        <label class="label">رقم الهاتف<input class="input" id="reg-phone" inputmode="tel" autocomplete="tel" placeholder="07xxxxxxxx" required></label>
+        <div class="vehicle-grid"><label class="label">نوع المركبة<input class="input" id="reg-vehicle-type" autocomplete="organization-title" placeholder="مثال: سيدان / فان" required></label><label class="label">موديل المركبة<input class="input" id="reg-vehicle-model" autocomplete="off" placeholder="مثال: Toyota Corolla 2022" required></label></div>
+        <p class="muted" id="reg-login-policy">بعد موافقة الشركة، يكون الدخول برقم الهاتف المحلي المسجل الذي يبدأ بـ07 فقط، دون PIN أو رمز تحقق. يفحص النظام عضوية القروب الرسمي تلقائيًا.</p>
+        <button class="primary" id="register-btn" type="submit">إرسال الطلب للشركة</button>
+        <div id="register-error" class="error" role="alert"></div>
+        <div class="hint">لن يُفعل الحساب إلا بعد موافقة الشركة.</div>
+      </form>
+    </section>
+    <section id="pending" class="login hidden">
+      <div class="login-card">
+        <div class="eyebrow">REQUEST STATUS</div>
+        <h1 id="pending-title">الطلب قيد المراجعة</h1>
+        <p id="pending-message" class="muted">تم إرسال بياناتك إلى الشركة. ستظهر هنا نتيجة الموافقة أو الرفض.</p>
+        <button class="primary hidden" id="approved-login" type="button">دخول البوابة بعد الموافقة</button>
+      </div>
+    </section>
+    <section id="login" class="login">
+      <form id="login-form" class="login-card">
+        <div class="eyebrow">CAPTAIN ACCESS</div>
+        <h1>دخول الكابتن</h1>
+        <p class="muted">بعد موافقة الشركة، أدخل رقم هاتفك المحلي المسجل الذي يبدأ بـ07 لعرض الرصيد والأرباح الفعلية. لا تحتاج إلى PIN أو رمز تحقق؛ يفحص النظام عضويتك في القروب الرسمي تلقائيًا.</p>
+        <label class="label">رقم هاتف الكابتن المحلي<input class="input" id="phone" inputmode="tel" autocomplete="tel-national" placeholder="07xxxxxxxx" required></label>
+        <button class="primary" id="login-btn" type="submit">دخول البوابة</button>
+        <div id="login-error" class="error" role="alert"></div>
+        <div class="hint" id="invite-hint">للتسجيل لأول مرة، ارجع للصفحة السابقة واختر «تسجيل كابتن جديد ذاتيًا».</div>
+      </form>
+    </section>
+    <section id="group-verification" class="login hidden">
+      <form id="group-verification-form" class="login-card">
+        <div class="eyebrow">تحقق عضوية القروب الرسمي</div>
+        <h1>أدخل رمز التحقق</h1>
+        <p class="muted">بعد تأكيد العضوية، أرسلنا رمزًا شخصيًا إلى WhatsApp المسجل. الرمز صالح 10 دقائق ولمرة واحدة.</p>
+        <label class="label">رقم هاتف الكابتن<input class="input" id="group-verification-phone" inputmode="tel" autocomplete="tel" required></label>
+        <label class="label">رمز التحقق من 6 أرقام<input class="input" id="group-verification-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label>
+        <button class="primary" id="group-verification-submit" type="submit">تحقق وافتح البوابة</button>
+        <div id="group-verification-status" class="hint" role="status" aria-live="polite"></div>
+        <button class="link-button" id="group-verification-back" type="button">العودة إلى تسجيل الدخول</button>
+      </form>
+    </section>
+    <section id="group-lock" class="login hidden">
+      <div class="login-card" role="alert">
+        <div class="eyebrow">الوصول محجوب مؤقتًا</div>
+        <h1 id="group-lock-title">تعذر التحقق</h1>
+        <p class="muted" id="group-lock-message">لم يتم تحميل أي بيانات للحساب.</p>
+        <button class="primary" id="group-lock-retry" type="button">إعادة فحص العضوية</button>
+        <button class="ghost" id="group-lock-login" type="button">العودة لتسجيل الدخول</button>
+      </div>
+    </section>
+
+
+    <section id="app" class="hidden">
+      <div class="head captain-minimal-keep">
+        <div><div class="eyebrow">مساحة الكابتن</div><h1>أهلًا، <span id="captain-name">—</span></h1><p>هذه الصفحة تعرض الحساب الحقيقي المرتبط برقم الهاتف المسجل.</p></div>
+        <div class="head-actions"><span class="availability">● الحساب نشط</span><button class="ghost" id="captain-account-toggle" type="button" aria-expanded="false">حسابي<span class="account-badge hidden" id="captain-account-badge">0</span></button><button class="ghost" id="captain-topup-toggle" type="button" aria-expanded="false">طلب بطاقة شحن</button><button class="ghost" id="captain-minimal-refresh" type="button">تحديث</button><button class="ghost" id="logout" type="button">تسجيل الخروج</button></div>
+      </div>
+      <div id="demo-banner" class="demo-banner hidden"><strong>وضع المعاينة التجريبية</strong>الأرقام والرحلات الظاهرة هنا أمثلة توضيحية فقط، وليست بيانات حقيقية ولا تؤثر على حسابات الكباتن.</div>
+      <section class="metrics" aria-label="الملخص المالي">
+        <div class="metric balance"><span>الرصيد الإجمالي</span><strong id="balance">—</strong><small>دينار أردني <span class="currency">JOD</span></small><div class="wallet-reserve-row" aria-label="الحد الثابت والرصيد المتاح"><span>الحد الثابت غير القابل للسحب <b id="wallet-fixed">5.00</b> JOD</span><span>المتاح للسحب <b id="wallet-withdrawable">—</b> JOD</span><span>المتاح للعمل <b id="wallet-spendable">—</b> JOD</span></div><div class="rail-meta" id="captain-rail-meta" role="status" aria-live="polite">—</div></div>
+        <div class="metric fees"><span>عمولة الطلبات المخصومة من رصيدك</span><strong id="fees">—</strong><small>إجمالي العمولة المسجلة للطلبات المنفذة</small></div>
+      </section>
+      <section id="captain-minimal-balance" class="panel captain-minimal-keep captain-minimal-balance" aria-label="رصيد الكابتن">
+        <div class="minimal-balance-copy"><span>رصيد المحفظة</span><strong><b id="minimal-balance">—</b> <small>د.أ</small></strong></div>
+        <div class="minimal-balance-meta"><span>الحد الثابت <b id="minimal-wallet-fixed">5.00</b> د.أ</span><span>المتاح للسحب <b id="minimal-wallet-withdrawable">—</b> د.أ</span></div>
+      </section>
+      <section id="captain-executed-only" class="panel captain-minimal-keep" aria-label="الطلبات المنفّذة">
+        <div class="panel-head"><div><h2>طلباتي المنفّذة</h2><p>الطلبات التي نفّذتها فقط، بدون إظهار أي مبلغ خصم.</p></div><span id="captain-executed-count" class="count">0 طلب</span></div>
+        <div id="captain-executed-list" class="rows"><div class="loading">جاري تحميل الطلبات المنفّذة…</div></div>
+      </section>
+      <section id="captain-active-orders-panel" class="panel captain-active-orders" aria-label="الطلبات الجارية والمعلقة">
+        <div class="panel-head"><div><h2>الطلبات الجارية أو المعلقة</h2><p>الطلبات الحالية تبقى ظاهرة الآن؛ بعد تنفيذ الأرشفة تبدأ قائمة جديدة وتظل الطلبات الأقدم المحفوظة في قسم مستقل.</p></div><span id="active-order-count" class="count">0 طلب</span></div>
+        <div id="active-orders-list" class="rows"><div class="loading">جاري تحميل الطلبات الجارية…</div></div>
+      </section>
+      <section id="captain-preserved-orders-panel" class="panel captain-preserved-orders hidden" aria-label="الطلبات القديمة المحفوظة" hidden>
+        <div class="panel-head"><div><h2>طلبات قديمة محفوظة</h2><p>هذه العناصر خارج القائمة الجديدة وتبقى للمتابعة؛ لا يغيّر هذا العرض حالة الطلب أو بياناته.</p></div><span id="preserved-order-count" class="count">0 محفوظ</span></div>
+        <div id="preserved-orders-list" class="rows"><div class="empty"><strong>لا توجد طلبات قديمة محفوظة</strong>ستظهر هنا أي طلبات جارية أو استثناءات لم تدخل قائمة الأرشفة.</div></div>
+      </section>
+      <div class="grid">
+        <section id="captain-new-orders" class="panel" aria-label="الطلبات الجديدة للكابتن">
+          <div class="panel-head"><div><h2>سجل الطلبات الجديدة</h2><p>الطلبات المكتملة الأقدم مؤرشفة ولا تُحذف؛ الطلبات الجارية أو المعلقة تبقى ظاهرة في القسم أعلاه.</p></div><span id="trip-count" class="count">0 رحلة</span></div>
+          <div id="trips" class="rows"><div class="loading">جاري تحميل البيانات الحقيقية…</div></div>
+        </section>
+        <section class="panel" hidden aria-hidden="true">
+          <div class="panel-head"><div><h2>حركات الرصيد</h2><p>سجل المحفظة الفعلي بالتاريخ والمرجع.</p></div><span id="ledger-count" class="count">0 حركة</span></div>
+          <div id="ledger" class="rows ledger"><div class="loading">جاري تحميل السجل…</div></div>
+        </section>
+      </div>
+      <section class="order-format-guide captain-order-guide" aria-labelledby="captain-order-format-title">
+  <div class="guide-badge">تعليمات تنزيل الطلب</div>
+  <div class="guide-copy">
+    <details class="guide-details" id="captain-order-format-details">
+      <summary class="guide-summary"><h2 id="captain-order-format-title">اكتب الطلب بهذه الصيغة</h2><span class="guide-caret" aria-hidden="true">عرض الصيغة ▾</span></summary>
+      <div class="guide-body">
+    <p>لا تكتب الوقت أو نقطة الانطلاق أو الوجهة. اكتب الكلمة الأولى ثم القيمة فقط:</p>
+    <div class="format-example"><code>السعر 5</code><code>السعر 10</code><code>السعر 15</code></div>
+    <div class="guide-steps"><span><b>1</b> أرسل: السعر [القيمة]</span><span><b>2</b> الكابتن المنفذ يرد: تم، باقتباس أو بدونه</span><span><b>3</b> ضع 👍 على رسالة تم لاختيار الرد</span><span><b>4</b> انتظر رسالة «تم قبول الطلب وتثبيته» من النظام</span></div>
+    <p class="guide-note">يقبل النظام «تم» باقتباس أو بدونه عند وجود مطابقة آمنة لرسالة سعر واحدة. بعد التسوية تظهر رسالة القبول النهائية مع السعر ورقم الرحلة والكابتن المنفذ. المطابقة تعتمد على رقم WhatsApp.</p>
+      <div class="guide-actions"><button class="ghost" id="captain-guide-copy-btn" type="button">نسخ صيغة الطلب</button><span class="hint" id="captain-guide-copy-status" role="status"></span></div>
+      </div>
+    </details>
+  </div>
+</section>
+      <section class="topup-request topup-window panel captain-account-item hidden" aria-label="طلب بطاقة شحن الرصيد"><div class="panel-head"><div><h2>طلب بطاقة شحن</h2><p>أرسل طلبًا بقيمة الشحن، وبعد موافقة الإدارة تصلك بطاقة الشحن عبر WhatsApp ثم تُدخل رمزها في «بطاقات شحن الرصيد» بالأسفل.</p></div><span class="count">مثال: 5 JOD</span></div><div class="topup-policy"><strong>لماذا تشحن رصيدك؟</strong><span>يحذف النظام رسالة «تم» التي يرسلها الكابتن إذا لم يكفِ رصيده لعمولة الطلب نفسه، بعد مطابقة الطلب والتحقق من الحالة.</span></div><div class="payment-box" aria-label="طرق التحويل"><div class="payment-option"><strong>Orange Money</strong><span>الحساب المعتمد يُرسل من الإدارة داخل النظام<br><small>فادي الجراح</small></span></div><div class="payment-option"><strong>بنك الاتحاد</strong><span>اسم المستفيد: <b>فادي الجراح</b><br>رقم الحساب: <b dir="ltr">FADI137137</b></span></div></div><p class="payment-help">بعد التحويل، أدخل <b>رقم العملية أو آخر 4 أرقام</b>. لا تتم إضافة الرصيد إلا بعد مراجعة الإدارة وتأكيد التحويل.</p><div class="topup-form"><label class="label">قيمة الشحن (JOD)<input class="input" id="topup-request-value" type="number" min="1" max="1000" step="0.01" placeholder="مثال: 5" required></label><label class="label">طريقة التحويل<select class="input" id="topup-payment-method"><option value="Orange Money">Orange Money</option><option value="بنك الاتحاد">بنك الاتحاد — FADI137137 — فادي الجراح</option></select></label><label class="label wide">رقم العملية أو مرجع التحويل (اختياري)<input class="input" id="topup-transfer-reference" maxlength="80" placeholder="مثال: آخر 4 أرقام من العملية"></label><label class="label wide">إرفاق وصل الحوالة (اختياري)<input class="input" id="topup-receipt-file" type="file" accept="image/jpeg,image/png,image/webp"></label><small class="hint wide">ارفع صورة واضحة للوصل فقط. الحد الأقصى 5 ميغابايت.</small><label class="label wide">ملاحظة للإدارة (اختياري)<input class="input" id="topup-request-note" maxlength="500" placeholder="تم التحويل، أرجو مراجعة الطلب"></label><button class="primary" id="topup-request-btn" type="button">إرسال طلب بطاقة الشحن إلى الإدارة</button></div><div id="topup-request-status" class="hint" role="status"></div></section>
+      <section class="topup-cards panel captain-account-item" aria-label="بطاقات شحن الرصيد"><div class="panel-head"><div><h2>بطاقات شحن الرصيد</h2><p>بعد اعتماد طلبك وإرسال البطاقة عبر WhatsApp، أدخل الرمز هنا لإضافة القيمة إلى محفظتك مرة واحدة.</p></div><span class="count">شحن آمن</span></div><div id="topup-card-notifications"><div class="empty"><strong>لا توجد بطاقة جديدة</strong>ستظهر البطاقة هنا بعد إصدارها وإرسالها من الشركة.</div></div><form id="topup-redeem-form" class="redeem-form"><label class="label">رمز بطاقة الشحن<input class="input" id="topup-card-code" type="text" maxlength="80" autocomplete="one-time-code" placeholder="أدخل الرمز المرسل لك" required></label><button class="primary" type="submit">تفعيل البطاقة وإضافة الرصيد</button></form><div id="topup-redeem-status" class="hint" role="status" aria-live="polite"></div></section>
+      <section class="topup-request panel withdrawal-request-panel captain-account-item captain-minimal-keep" aria-label="طلب سحب المستحقات"><div class="panel-head"><div><h2>سحب الرصيد</h2><p>اطلب سحب الزائد فوق الحد الثابت 5.00 د.أ. لا يُخصم أي مبلغ قبل موافقة المالك.</p></div></div><p class="wallet-withdrawal-note" id="withdrawal-available-note">لا يمكن طلب السحب إلا عندما يتجاوز رصيدك 5.00 JOD. الخمسة دنانير حد ثابت لا يُسحب، ويُستخدم فقط عند تثبيت الطلب.</p><div class="topup-form"><label class="label">المبلغ المطلوب (JOD)<input class="input" id="withdrawal-request-value" type="number" min="0.01" max="1000000" step="0.01" placeholder="مثال: 10.00" required></label><label class="label wide">ملاحظة للمالك (اختياري)<input class="input" id="withdrawal-request-note" maxlength="240" placeholder="سبب أو ملاحظة الطلب"></label><button class="primary" id="withdrawal-request-btn" type="button">إرسال طلب السحب</button></div><div id="withdrawal-request-status" class="hint" role="status" aria-live="polite"></div><div id="withdrawal-request-list" class="rows"></div></section>
+      <section class="captain-tools panel captain-account-item" aria-label="أدوات V27 للكابتن"><div class="panel-head"><div><h2>مساحة V27 للكابتن</h2><p>خدمة العملاء والتثبيت من نفس التطبيق، بعد اعتماد الحساب.</p></div><span class="count">V27</span></div><div class="captain-tool-grid"><button class="primary" id="install-app-btn" type="button">تثبيت تطبيق V27 على الجهاز</button><button class="ghost" id="captain-support-open" type="button">فتح خدمة العملاء</button></div><div id="install-status" class="hint" role="status">التثبيت يظهر مباشرة عند جاهزية المتصفح.</div></section>
+      <section id="captain-support-panel" class="panel hidden captain-account-item" aria-label="خدمة العملاء للكابتن"><div class="panel-head"><div><h2>خدمة العملاء</h2><p>أرسل البلاغ أو الاستفسار إلى مركز V27، وسيظهر للمالك في نافذة الدعم.</p></div><button class="ghost" id="captain-support-close" type="button">إغلاق</button></div><form id="captain-support-form" class="support-form"><label class="label">نوع الطلب<select class="input" id="captain-support-category"><option value="general">استفسار عام</option><option value="booking">طلب أو رحلة</option></select></label><label class="label">التفاصيل<textarea class="input" id="captain-support-message" maxlength="2000" required placeholder="اكتب التفاصيل بوضوح"></textarea></label><label class="label hidden" id="captain-support-value-label">قيمة الشحن المطلوبة (JOD)<input class="input" id="captain-support-value" type="number" min="1" max="1000" step="0.01"></label><button class="primary" id="captain-support-submit" type="submit">إرسال إلى خدمة العملاء</button><div id="captain-support-status" class="hint" role="status"></div></form></section>
+      <div class="footer">كل الأرقام في هذه الصفحة تُقرأ مباشرة من قاعدة بيانات النظام ولا توجد قيم افتراضية للعرض.</div>
+    </section>
+  </div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const queryParams = new URLSearchParams(location.search);
+    let inviteToken = queryParams.get('invite');
+    let autoLoginToken = queryParams.get('access');
+    let inviteState = null;
+    let submittedCaptain = null;
+    let invitePoll = null;
+    let currentCaptain = null;
+    let installPrompt = null;
+    let pendingGroupAccessMethod = null;
+    let captainAccessTimer = null;
+    async function api(url, options = {}) {
+      const headers = {...(options.body ? {'Content-Type':'application/json'} : {}), ...(options.headers || {})};
+      const response = await fetch(url, {...options, headers, credentials:'same-origin'});
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) { const error = new Error(data.error || 'تعذر إتمام العملية'); error.status = response.status; error.code = data.code || null; if (error.code && document.getElementById('app') && !document.getElementById('app').classList.contains('hidden')) void lockCaptainApp(error); throw error; }
+      return data;
+    }
+    function clearAutoLoginToken() {
+      if (!autoLoginToken) return;
+      const cleanUrl = new URL(location.href);
+      cleanUrl.searchParams.delete('access');
+      cleanUrl.searchParams.set('mode', 'login');
+      history.replaceState({}, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      autoLoginToken = null;
+    }
+    async function loginWithAutoLink() {
+      const token = autoLoginToken;
+      if (!token) throw new Error('رابط الدخول غير موجود');
+      const result = await api('/api/captain/login-link/exchange', {method:'POST', body:JSON.stringify({token})});
+      clearAutoLoginToken();
+      if (result.requiresGroupVerification) { beginGroupVerification(result, ''); return; }
+      await loadOverview();
+      showSection('app');
+      startCaptainAccessWatch();
+    }
+    function setText(id, value) { const node = document.getElementById(id); if (node) node.textContent = value ?? '0.00'; }
+    function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char])); }
+    function applyCaptainDesign() { document.body.dataset.captainDesign = 'compact'; }
+    function statusLabel(value) { return ({open:'مفتوح',accepted:'مثبت',completed:'مكتمل',cancelled:'ملغى'})[value] || value || 'غير محدد'; }
+    function formatCaptainExecutedAt(value) { if (!value) return '—'; const date = new Date(value); if (Number.isNaN(date.getTime())) return String(value); return date.toLocaleString('en-GB', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false }); }
+    function setCaptainTopupOpen(open) { const app = document.getElementById('app'); const button = document.getElementById('captain-topup-toggle'); const next = Boolean(open); if (app) app.classList.toggle('captain-topup-open', next); if (button) { button.setAttribute('aria-expanded', String(next)); button.textContent = next ? 'إخفاء طلب البطاقة' : 'طلب بطاقة شحن'; } }
+    function showSection(id) { ['entry','registration','pending','login','group-verification','group-lock','app'].forEach((name) => document.getElementById(name)?.classList.toggle('hidden', name !== id)); document.body.classList.toggle('captain-minimal-page', id === 'app' && Boolean(document.getElementById('app')?.classList.contains('captain-minimal'))); if (id !== 'app') setCaptainTopupOpen(false); }
+    function beginGroupVerification(result, phone = '') {
+      pendingGroupAccessMethod = result?.authMethod || pendingGroupAccessMethod || 'pin';
+      $('#group-verification-phone').value = String(phone || '');
+      $('#group-verification-code').value = '';
+      $('#group-verification-status').textContent = result?.message || 'أدخل الرمز المرسل إلى WhatsApp المسجل.';
+      showSection('group-verification');
+      $('#group-verification-code').focus();
+    }
+    function startCaptainAccessWatch() {
+      if (captainAccessTimer) clearInterval(captainAccessTimer);
+      captainAccessTimer = setInterval(async () => {
+        if ($('#app')?.classList.contains('hidden')) return;
+        try { await api('/api/captain/access'); }
+        catch (error) { if (error.code || error.status === 401 || error.status === 403 || error.status === 503) lockCaptainApp(error); }
+      }, 15000);
+    }
+    function lockCaptainApp(error = {}) {
+      if (captainAccessTimer) clearInterval(captainAccessTimer);
+      captainAccessTimer = null;
+      $('#app')?.classList.add('hidden');
+      const unavailable = error.code === 'captain_group_verification_unavailable' || error.status === 503;
+      const notMember = error.code === 'captain_official_group_membership_required';
+      $('#group-lock-title').textContent = notMember ? 'تم قفل الوصول' : unavailable ? 'تعذر فحص العضوية مؤقتًا' : 'يلزم التحقق من الدخول';
+      $('#group-lock-message').textContent = error.message || (notMember ? 'انضم إلى القروب الرسمي ثم سجّل الدخول والتحقق من جديد.' : unavailable ? 'لم يتم تعطيل الحساب أو تغيير بياناته. أعد المحاولة عندما يتاح فحص القروب.' : 'أعد تسجيل الدخول للتحقق من عضويتك الحالية في القروب الرسمي.');
+      $('#group-lock-retry').textContent = unavailable ? 'إعادة المحاولة' : 'فحص العضوية مجددًا';
+      showSection('group-lock');
+    }
+    function topupCardStatus(value) { return ({issued:'جاهزة للتفعيل',redeemed:'تمت إضافتها إلى الرصيد',void:'ملغاة'})[value] || value || 'غير محدد'; }
+    function renderTopupCards(cards) {
+      const box = $('#topup-card-notifications');
+      if (!box) return;
+      const rows = Array.isArray(cards) ? cards : [];
+      box.innerHTML = rows.length ? rows.map((card) => `<article class="card-notification"><div><span class="card-title">بطاقة رسمية · CARD-${escapeHtml(card.id)}</span><span class="card-note ${card.status === 'redeemed' ? 'card-status-redeemed' : card.status === 'void' ? 'card-status-void' : 'card-status-issued'}">${escapeHtml(topupCardStatus(card.status))} · ${escapeHtml(card.createdAt || '')}</span></div><strong class="card-value">${escapeHtml(card.value)} JOD</strong></article>`).join('') : '<div class="empty"><strong>لا توجد بطاقة جديدة</strong>ستظهر البطاقة هنا بعد إصدارها وإرسالها من الشركة.</div>';
+    }
+    function withdrawalStatusLabel(value) { return ({pending:'قيد مراجعة المالك', approved:'تمت الموافقة والخصم الداخلي', rejected:'مرفوض', cancelled:'ملغى'})[value] || value || 'غير محدد'; }
+    function renderWithdrawalRequests(rows) { const box=$('#withdrawal-request-list'); if(!box)return; const items=Array.isArray(rows)?rows:[]; box.innerHTML=items.length?items.map(r=>`<article class="row"><div class="row-top"><span class="row-title">${escapeHtml(withdrawalStatusLabel(r.status))}</span><span class="row-date">${escapeHtml(r.createdAt||'')}</span></div><div class="ledger-note">طلب ${escapeHtml(r.requestCode||'—')} · المبلغ ${escapeHtml(r.amount||'0.00')} JOD</div><div class="ledger-date">${escapeHtml(r.ownerNote||r.note||'بانتظار قرار المالك')}</div></article>`).join(''):'<div class="empty"><strong>لا توجد طلبات سحب</strong>يمكنك إنشاء طلب جديد ليظهر هنا.</div>'; }
+    function render(data) {
+      currentCaptain = data.user || currentCaptain;
+      document.getElementById('app')?.classList.add('captain-minimal');
+      applyCaptainDesign();
+      setText('captain-name', data.user?.name || 'كابتن');
+      setText('balance', data.wallet?.balance || '0.00');
+      setText('wallet-fixed', data.wallet?.withdrawalFixedBalance || '5.00');
+      setText('wallet-withdrawable', data.wallet?.withdrawalWithdrawable || '0.00');
+      setText('wallet-spendable', data.wallet?.spendable || '0.00');
+      const withdrawalEligible = Boolean(data.wallet?.withdrawalEligible);
+      const withdrawalMinimum = data.wallet?.withdrawalMinimumBalance || '5.00';
+      const withdrawalWithdrawable = data.wallet?.withdrawalWithdrawable || '0.00';
+      const withdrawalAvailableNote = $('#withdrawal-available-note');
+      if (withdrawalAvailableNote) withdrawalAvailableNote.textContent = withdrawalEligible
+        ? `الرصيد الإجمالي ${data.wallet?.balance || '0.00'} JOD · الحد الثابت غير القابل للسحب ${withdrawalMinimum} JOD · المتاح للسحب ${withdrawalWithdrawable} JOD.`
+        : `لا يمكن طلب السحب: يجب أن يتجاوز رصيدك ${withdrawalMinimum} JOD. رصيدك الحالي ${data.wallet?.balance || '0.00'} JOD، والخمسة دنانير تبقى ثابتة ولا تُستخدم إلا عند تثبيت الطلب.`;
+      const withdrawalAmountInput = $('#withdrawal-request-value');
+      if (withdrawalAmountInput) withdrawalAmountInput.max = withdrawalEligible ? (Number(data.wallet?.withdrawalWithdrawableCents || 0) / 100).toFixed(2) : '0.00';
+      const withdrawalButton = $('#withdrawal-request-btn');
+      if (withdrawalButton) { withdrawalButton.disabled = !withdrawalEligible; withdrawalButton.title = withdrawalEligible ? '' : `لا يمكن السحب إلا عندما يتجاوز الرصيد ${withdrawalMinimum} JOD`; }
+      setText('fees', data.earnings?.executedDebit || data.earnings?.fees || '0.00');
+      const trips = Array.isArray(data.trips) ? data.trips : [];
+      const entries = Array.isArray(data.entries) ? data.entries : [];
+      setText('minimal-balance', data.wallet?.balance || '0.00');
+      setText('minimal-wallet-fixed', data.wallet?.withdrawalFixedBalance || '5.00');
+      setText('minimal-wallet-withdrawable', data.wallet?.withdrawalWithdrawable || '0.00');
+      const captainId = data.user?.id || currentCaptain?.id;
+      const executedTrips = trips.filter((trip) => String(trip.captain_user_id) === String(captainId) && ['accepted', 'completed'].includes(String(trip.status)));
+      setText('captain-executed-count', `${executedTrips.length} طلب`);
+      const executedList = $('#captain-executed-list');
+      if (executedList) executedList.innerHTML = executedTrips.length ? executedTrips.map((trip) => `<article class="captain-executed-card"><div class="captain-executed-top"><strong>الطلب #${escapeHtml(trip.order_no || '—')}</strong><span class="captain-executed-badge">منفّذ</span></div><div class="captain-executed-route"><span>${escapeHtml(trip.origin || 'غير محدد')}</span><span class="captain-executed-arrow" aria-hidden="true">←</span><span>${escapeHtml(trip.destination || 'غير محدد')}</span></div><div class="captain-executed-meta"><span>أجرة الطلب: ${escapeHtml(trip.price || '0.00')} د.أ</span><span>تاريخ التنفيذ: ${escapeHtml(formatCaptainExecutedAt(trip.accepted_at || trip.settlement_applied_at || trip.updated_at || trip.created_at))}</span></div></article>`).join('') : '<div class="empty"><strong>لا توجد طلبات منفّذة حتى الآن</strong>ستظهر هنا الطلبات التي تنفّذها بعد التسوية.</div>';
+      const activeOrders = Array.isArray(data.activeOrders) ? data.activeOrders : [];
+      const preservedOrders = Array.isArray(data.preservedOrders) ? data.preservedOrders : [];
+      setText('trip-count', `${trips.length} رحلة`); setText('ledger-count', `${entries.length} حركة`);
+      setText('active-order-count', `${activeOrders.length} طلب`);
+      setText('preserved-order-count', `${preservedOrders.length} محفوظ`);
+      const preservedPanel = $('#captain-preserved-orders-panel');
+      if (preservedPanel) { preservedPanel.hidden = preservedOrders.length === 0; preservedPanel.classList.toggle('hidden', preservedOrders.length === 0); }
+      const issuedCards = (Array.isArray(data.topupCards) ? data.topupCards : []).filter((card) => String(card.status) === 'issued').length;
+      const pendingWithdrawals = (Array.isArray(data.withdrawalRequests) ? data.withdrawalRequests : []).filter((row) => String(row.status) === 'pending').length;
+      const railMeta = $('#captain-rail-meta');
+      if (railMeta) railMeta.textContent = `${activeOrders.length} طلب جارٍ · ${trips.length} رحلة مثبتة`
+        + (preservedOrders.length ? ` · ${preservedOrders.length} طلب قديم محفوظ` : '')
+        + (issuedCards ? ` · ${issuedCards} بطاقة شحن جاهزة` : '')
+        + (pendingWithdrawals ? ` · ${pendingWithdrawals} طلب سحب قيد المراجعة` : '');
+      const accountBadge = $('#captain-account-badge');
+      if (accountBadge) {
+        accountBadge.textContent = String(issuedCards + pendingWithdrawals);
+        accountBadge.classList.toggle('hidden', issuedCards + pendingWithdrawals === 0);
+      }
+      $('#active-orders-list').innerHTML = activeOrders.length ? activeOrders.map((order) => `<article class="row captain-active-order"><div class="row-top"><span class="row-title">طلب جارٍ #${escapeHtml(order.order_no || '—')}</span><span class="tag">${escapeHtml(order.stateLabel || 'بانتظار الاعتماد')}</span></div><div class="row-main"><div>${escapeHtml(order.origin || 'تفاصيل الطلب')}</div><span class="arrow" aria-hidden="true">←</span><div>${escapeHtml(order.destination || 'قيد الإجراء')}</div></div><div class="row-time"><span class="trip-time-chip">وقت الرحلة: ${escapeHtml(order.trip_time || 'غير محدد')}</span></div><div class="row-meta"><span>الأجرة: ${escapeHtml(order.price || '—')} JOD</span><span>آخر تحديث: ${escapeHtml(order.updated_at || order.created_at || '—')}</span></div></article>`).join('') : '<div class="empty"><strong>لا توجد طلبات معلقة أو جارية الآن</strong>ستظهر هنا الطلبات المنشأة بعد بدء القائمة؛ أما العناصر الأقدم فتبقى في القسم المحفوظ.</div>';
+      $('#preserved-orders-list').innerHTML = preservedOrders.length ? preservedOrders.map((order) => `<article class="row captain-preserved-order"><div class="row-top"><span class="row-title">طلب محفوظ #${escapeHtml(order.order_no || '—')}</span><span class="tag">${escapeHtml(order.stateLabel || (order.record_type === 'candidate' ? 'بانتظار الاعتماد' : 'قيد التنفيذ'))}</span></div><div class="row-main"><div>${escapeHtml(order.origin || 'تفاصيل الطلب')}</div><span class="arrow" aria-hidden="true">←</span><div>${escapeHtml(order.destination || 'قيد الإجراء')}</div></div><div class="row-time"><span class="trip-time-chip">وقت الرحلة: ${escapeHtml(order.trip_time || 'غير محدد')}</span></div><div class="row-meta"><span>الأجرة: ${escapeHtml(order.price || '—')} JOD</span><span>تاريخ الإنشاء: ${escapeHtml(order.created_at || '—')}</span></div></article>`).join('') : '<div class="empty"><strong>لا توجد طلبات قديمة محفوظة</strong>ستظهر هنا أي طلبات جارية أو استثناءات لم تدخل قائمة الأرشفة.</div>';
+      $('#trips').innerHTML = trips.length ? trips.map((trip) => { const orderNo = escapeHtml(trip.order_no); return `<article class="row"><div class="row-top"><span class="row-title">طلب #${orderNo}</span><span class="row-date trip-time-chip"><span class="chip-label">وقت الرحلة:</span> ${escapeHtml(trip.trip_time || trip.updated_at || trip.created_at || 'غير محدد')}</span></div><div class="settlement-summary" role="status"><span class="check" aria-hidden="true">✓</span><span class="summary-text">تمت التسوية المالية للطلب #${orderNo}</span></div></article>`; }).join('') : '<div class="empty"><strong>لا توجد رحلات مسجلة</strong>ستظهر تفاصيل الأرباح هنا بعد تثبيت أول طلب لهذا الحساب.</div>';
+      $('#ledger').innerHTML = entries.length ? entries.map((entry) => { const positive = Number(entry.amount_cents) >= 0; return `<article class="row"><div><span class="ledger-title">${escapeHtml(entry.note || entry.type || 'حركة رصيد')}</span><span class="ledger-note">المرجع: ${escapeHtml(entry.reference || '—')}</span></div><div class="ledger-amount ${positive ? 'credit' : 'debit'}">${positive ? '+' : ''}${escapeHtml(entry.amount)} JOD</div><div class="ledger-date">الرصيد بعد الحركة: ${escapeHtml(entry.balanceAfter)} JOD · ${escapeHtml(entry.created_at || '')}</div></article>`; }).join('') : '<div class="empty"><strong>لا توجد حركات رصيد</strong>سيظهر سجل الرصيد هنا عند تسجيل أول حركة فعلية.</div>';
+      renderTopupCards(data.topupCards);
+      renderWithdrawalRequests(data.withdrawalRequests);
+    }
+    async function loadOverview() { const data = await api('/api/captain/overview'); render(data); }
+        const CAPTAIN_ACCOUNT_KEY = 'aljarah.captain.accountOpen.v1';
+    function setCaptainAccountOpen(open) {
+      const appEl = $('#app');
+      if (!appEl) return;
+      appEl.classList.toggle('account-open', Boolean(open));
+      $('#captain-account-toggle')?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      try { localStorage.setItem(CAPTAIN_ACCOUNT_KEY, open ? '1' : '0'); } catch (error) {}
+    }
+    $('#captain-account-toggle')?.addEventListener('click', () => {
+      setCaptainAccountOpen(!document.getElementById('app')?.classList.contains('account-open'));
+    });
+    $('#captain-guide-copy-btn')?.addEventListener('click', async () => {
+      const status = $('#captain-guide-copy-status');
+      const text = 'السعر [القيمة] — مثال: السعر 10';
+      try {
+        if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); }
+        else {
+          const tmp = document.createElement('textarea');
+          tmp.value = text; tmp.setAttribute('readonly', ''); tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+          document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); tmp.remove();
+        }
+        if (status) status.textContent = 'تم نسخ الصيغة.';
+      } catch (error) { if (status) status.textContent = 'تعذر النسخ؛ اكتب الصيغة يدويًا.'; }
+    });
+    function updateInviteStatus(invite) {
+      inviteState = invite;
+      if (invite.status === 'pending') { showSection('pending'); setText('pending-title','الطلب قيد المراجعة'); setText('pending-message','تم إرسال طلبك إلى الشركة. لا يمكن إنشاء الحساب أو الدخول أو استخدام النظام قبل موافقة المالك. ستظهر هنا نتيجة الموافقة أو الرفض.'); $('#approved-login').classList.add('hidden'); return; }
+      if (invite.status === 'approved') { showSection('pending'); setText('pending-title','تمت الموافقة'); setText('pending-message','تمت الموافقة. جارٍ فتح واجهتك الخاصة تلقائيًا…'); $('#approved-login').classList.add('hidden'); return; }
+      if (invite.status === 'rejected') { showSection('pending'); setText('pending-title','تم رفض الطلب'); setText('pending-message', invite.decision_note || 'تم رفض طلب الانضمام من الشركة.'); $('#approved-login').classList.add('hidden'); return; }
+      showSection('registration');
+    }
+    async function loginApprovedCaptain() {
+      if (!submittedCaptain) return;
+      await loginCaptain(submittedCaptain.phone);
+    }
+    async function pollInvite() {
+      if (!inviteToken) return;
+      try { const data = await api('/api/captain/invites/' + encodeURIComponent(inviteToken)); updateInviteStatus(data.invite); if (data.invite.status === 'approved' || data.invite.status === 'rejected') { clearInterval(invitePoll); if (data.invite.status === 'approved' && submittedCaptain) await loginApprovedCaptain(); } } catch (error) { clearInterval(invitePoll); $('#register-error').textContent = error.message; }
+    }
+    async function loginCaptain(phone) {
+      const result = await api('/api/captain/login', {method:'POST', body:JSON.stringify({phone})});
+      await loadOverview(); showSection('app'); startCaptainAccessWatch(); return result;
+    }
+    $('#registration-form').addEventListener('submit', async (event) => {
+      event.preventDefault(); const button = $('#register-btn'); button.disabled = true; $('#register-error').textContent = '';
+      const name = $('#reg-name').value.trim(), phone = $('#reg-phone').value.trim(), vehicleType = $('#reg-vehicle-type').value.trim(), vehicleModel = $('#reg-vehicle-model').value.trim();
+      try { const registrationUrl = inviteToken ? '/api/captain/invites/' + encodeURIComponent(inviteToken) + '/apply' : '/api/captain/register'; const applied = await api(registrationUrl, {method:'POST', body:JSON.stringify({name,phone,vehicleType,vehicleModel})}); if (applied.token) { inviteToken = applied.token; history.replaceState({}, '', '/captain?invite=' + encodeURIComponent(inviteToken)); } submittedCaptain = {phone}; await pollInvite(); if (!invitePoll) invitePoll = setInterval(pollInvite, 10000); } catch (error) { $('#register-error').textContent = error.message; } finally { button.disabled = false; }
+    });
+    $('#entry-register')?.addEventListener('click', () => showSection('registration'));
+    $('#entry-login')?.addEventListener('click', () => showSection('login'));
+    $('#approved-login')?.addEventListener('click', () => { void loginApprovedCaptain().catch((error) => { $('#register-error').textContent = error.message; }); });
+    $('#login-form').addEventListener('submit', async (event) => { event.preventDefault(); const button = $('#login-btn'); button.disabled = true; $('#login-error').textContent = ''; try { await loginCaptain($('#phone').value.trim()); } catch (error) { $('#login-error').textContent = error.message; } finally { button.disabled = false; } });
+    $('#group-verification-back')?.addEventListener('click', () => showSection('login'));
+    $('#group-verification-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const button=$('#group-verification-submit'), status=$('#group-verification-status'), phone=$('#group-verification-phone').value.trim(), code=$('#group-verification-code').value.trim(); if(!/^\d{6}$/.test(code)){status.textContent='أدخل رمز التحقق المكوّن من 6 أرقام.';return;} button.disabled=true; status.textContent='جارٍ فحص الرمز والعضوية الحالية…'; try { await api('/api/captain/group-access/verify',{method:'POST',body:JSON.stringify({phone,code})}); pendingGroupAccessMethod=null; $('#group-verification-form').reset(); try { await loadOverview(); showSection('app'); startCaptainAccessWatch(); } catch(accessError) { lockCaptainApp(accessError); } } catch(error) { status.textContent=error.message||'تعذر التحقق.'; if(error.status===503) status.textContent='تعذر فحص العضوية مؤقتًا. لم يتغير الحساب؛ أعد المحاولة بعد قليل.'; } finally { button.disabled=false; } });
+    $('#group-lock-retry')?.addEventListener('click', async () => { const button=$('#group-lock-retry'); button.disabled=true; $('#group-lock-message').textContent='جارٍ تحديث فحص العضوية…'; try { await api('/api/captain/access'); await loadOverview(); showSection('app'); startCaptainAccessWatch(); } catch(error) { if(error.code==='captain_authentication_required'||error.code==='captain_group_verification_required') { $('#group-lock-title').textContent='أعد تسجيل الدخول'; $('#group-lock-message').textContent=error.message||'سجّل الدخول بعد التأكد من عضويتك في القروب الرسمي.'; } else lockCaptainApp(error); } finally { button.disabled=false; } });
+    $('#group-lock-login')?.addEventListener('click', () => { if (captainAccessTimer) clearInterval(captainAccessTimer); captainAccessTimer=null; showSection('login'); });
+    $('#withdrawal-request-btn').addEventListener('click', async () => { const button=$('#withdrawal-request-btn'), value=Number($('#withdrawal-request-value').value), note=$('#withdrawal-request-note').value.trim(); $('#withdrawal-request-status').textContent=''; if(!value||value<=0){$('#withdrawal-request-status').textContent='أدخل مبلغًا صحيحًا';return;} button.disabled=true; button.textContent='جاري الإرسال…'; try { const data=await api('/api/captain/withdrawal-requests',{method:'POST',body:JSON.stringify({amount:value,note})}); $('#withdrawal-request-status').textContent=`تم إرسال الطلب ${data.requestCode} إلى المالك دون خصم من الرصيد.`; $('#withdrawal-request-value').value=''; $('#withdrawal-request-note').value=''; await loadOverview(); } catch(error) { $('#withdrawal-request-status').textContent=error.message; } finally { button.disabled=false; button.textContent='إرسال طلب السحب'; } });
+    async function readReceiptFile(file){if(!file)return null;if(file.size>5*1024*1024)throw new Error('حجم صورة الوصل يجب ألا يتجاوز 5 ميغابايت');if(!/^image\/(jpeg|png|webp)$/i.test(file.type))throw new Error('اختر صورة وصل بصيغة JPG أو PNG أو WEBP');return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve({data:reader.result,mime:file.type,name:file.name});reader.onerror=()=>reject(new Error('تعذر قراءة صورة الوصل'));reader.readAsDataURL(file);});}
+    $('#topup-request-btn').addEventListener('click', async () => { const button=$('#topup-request-btn'), value=Number($('#topup-request-value').value), method=$('#topup-payment-method').value, reference=$('#topup-transfer-reference').value.trim(), note=$('#topup-request-note').value.trim(), file=$('#topup-receipt-file').files[0], message=[`طريقة التحويل: ${method}`, reference ? `مرجع التحويل: ${reference}` : 'مرجع التحويل: لم يُرفق بعد', note || 'أطلب شحن المحفظة بعد مراجعة الإدارة.'].join('\n'); $('#topup-request-status').textContent=''; if(!value||value<1){ $('#topup-request-status').textContent='أدخل قيمة الشحن أولًا'; return; } button.disabled=true; button.textContent='جاري الإرسال…'; try { const receipt=await readReceiptFile(file); const data=await api('/api/captain/topup-request',{method:'POST',body:JSON.stringify({requestedValue:value,message,receiptData:receipt?.data||'',receiptMime:receipt?.mime||'',receiptName:receipt?.name||''})}); $('#topup-request-status').textContent=data.receiptAttached?`تم إرسال الطلب رقم ${data.ticketCode} مع صورة الوصل إلى الشركة.`:`تم إرسال الطلب رقم ${data.ticketCode} إلى الشركة دون إرفاق وصل.`; $('#topup-request-value').value=''; $('#topup-request-note').value=''; $('#topup-transfer-reference').value=''; $('#topup-receipt-file').value=''; } catch(error) { $('#topup-request-status').textContent=error.message; } finally { button.disabled=false; button.textContent='إرسال طلب شحن الرصيد'; } });
+    $('#topup-redeem-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const form=event.currentTarget, button=form.querySelector('button[type="submit"]'), status=$('#topup-redeem-status'), code=$('#topup-card-code').value.trim(); status.textContent=''; if(!code){status.textContent='أدخل رمز البطاقة أولًا';return;} button.disabled=true; button.textContent='جاري التحقق…'; try { const data=await api('/api/captain/redeem-card',{method:'POST',body:JSON.stringify({code,idempotencyKey:'CAPTAIN-REDEEM-'+crypto.randomUUID()})}); status.textContent=data.alreadyRedeemed?'تم تسجيل هذه البطاقة سابقًا.':'تم تفعيل البطاقة وإضافة '+data.credited+' JOD إلى رصيدك.'; form.reset(); await loadOverview(); } catch(error) { status.textContent=error.message||'تعذر تفعيل البطاقة.'; } finally { button.disabled=false; button.textContent='تفعيل البطاقة وإضافة الرصيد'; } });
+
+    $('#captain-support-category')?.addEventListener('change', () => { const topup = $('#captain-support-category').value === 'topup_card'; $('#captain-support-value-label')?.classList.toggle('hidden', !topup); $('#captain-support-value').required = topup; });
+    $('#captain-support-open')?.addEventListener('click', () => { setCaptainAccountOpen(true); $('#captain-support-panel')?.classList.remove('hidden'); $('#captain-support-panel')?.scrollIntoView({behavior:'smooth',block:'center'}); });
+    $('#captain-support-close')?.addEventListener('click', () => $('#captain-support-panel')?.classList.add('hidden'));
+    $('#captain-support-form')?.addEventListener('submit', async (event) => { event.preventDefault(); const button=$('#captain-support-submit'), category=$('#captain-support-category').value, message=$('#captain-support-message').value.trim(), requestedValue=$('#captain-support-value').value; if(!message)return; button.disabled=true; $('#captain-support-status').textContent='جارٍ إرسال الطلب…'; try { const result=await api('/api/support/tickets',{method:'POST',body:JSON.stringify({requesterName:currentCaptain?.name||$('#captain-name').textContent||'كابتن',accountRef:currentCaptain?.phone||'',category,message,requestedValue:category==='topup_card'?requestedValue:undefined})}); $('#captain-support-status').textContent=`تم تسجيل الطلب ${result.ticketCode} داخل خدمة العملاء.`; $('#captain-support-message').value=''; $('#captain-support-value').value=''; } catch(error) { $('#captain-support-status').textContent=error.message; } finally { button.disabled=false; } });
+    $('#install-app-btn')?.addEventListener('click', async () => { const status=$('#install-status'); if(installPrompt){ installPrompt.prompt(); const choice=await installPrompt.userChoice.catch(()=>null); installPrompt=null; status.textContent=choice?.outcome==='accepted'?'تم تثبيت تطبيق V27 على الجهاز.':'يمكنك التثبيت لاحقًا من زر المتصفح.'; return; } status.textContent='للتثبيت: افتح قائمة المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».'; });
+    window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt=event; const button=$('#install-app-btn'); if(button){button.textContent='تثبيت تطبيق V27 الآن';button.classList.add('install-ready');} $('#install-status').textContent='التطبيق جاهز للتثبيت على الجهاز.'; });
+    window.addEventListener('appinstalled', () => { installPrompt=null; $('#install-status').textContent='تم تثبيت تطبيق V27 بنجاح.'; });
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/captain-sw.js',{scope:'/'}).catch(()=>{});
+
+    $('#captain-topup-toggle')?.addEventListener('click', () => { const app = document.getElementById('app'); const open = !app?.classList.contains('captain-topup-open'); setCaptainTopupOpen(open); if (open) document.querySelector('.topup-window')?.scrollIntoView({behavior:'smooth', block:'start'}); });
+    $('#captain-minimal-refresh')?.addEventListener('click', async (event) => { const button = event.currentTarget; button.disabled = true; const previous = button.textContent; button.textContent = 'جارٍ التحديث…'; try { await loadOverview(); } catch (error) { $('#withdrawal-request-status').textContent = error.message || 'تعذر تحديث البيانات.'; } finally { button.disabled = false; button.textContent = previous; } });
+    $('#logout').addEventListener('click', async () => { if (captainAccessTimer) clearInterval(captainAccessTimer); captainAccessTimer=null; await api('/api/captain/logout', {method:'POST'}).catch(() => {}); showSection('entry'); });
+    const demoMode = new URLSearchParams(location.search).get('demo') === '1';
+    const demoData = {user:{name:'كابتن تجريبي',phone:'demo-captain'},wallet:{balance:'125.00',balanceCents:12500,reserve:'1.00',reserveCents:100,spendable:'124.00',spendableCents:12400},earnings:{net:'210.00',fees:'15.00'},trips:[{order_no:'DEMO-1024',trip_time:'اليوم 10:30',origin:'عمّان',destination:'العقبة',status:'completed',price:'300.00',grossEarnings:'45.00',netEarnings:'38.25',walletFee:'6.75'},{order_no:'DEMO-1023',trip_time:'أمس 18:15',origin:'الزرقاء',destination:'عمّان',status:'accepted',price:'180.00',grossEarnings:'27.00',netEarnings:'22.95',walletFee:'4.05'}],entries:[{note:'رصيد افتتاحي تجريبي',type:'demo_credit',reference:'DEMO-OPEN',amount_cents:12500,amount:'125.00',balanceAfter:'125.00',created_at:'بيانات توضيحية'},{note:'خصم رسوم رحلة تجريبية',type:'demo_fee',reference:'DEMO-1024',amount_cents:-675,amount:'-6.75',balanceAfter:'125.00',created_at:'بيانات توضيحية'}]};
+    (async () => { if (demoMode) { document.title = 'معاينة واجهة الكابتن | وصلني الآن'; $('#demo-banner').classList.remove('hidden'); render(demoData); showSection('app'); return; } try { await loadOverview(); clearAutoLoginToken(); showSection('app'); startCaptainAccessWatch(); } catch (error) { if (error.code === 'captain_official_group_membership_required' || error.code === 'captain_group_verification_unavailable') { lockCaptainApp(error); } else if (autoLoginToken) { try { await loginWithAutoLink(); } catch (linkError) { clearAutoLoginToken(); showSection('login'); $('#login-error').textContent = linkError.message || 'انتهت صلاحية رابط الدخول؛ اطلب بطاقة دخول جديدة.'; } } else if (inviteToken) { try { const data = await api('/api/captain/invites/' + encodeURIComponent(inviteToken)); updateInviteStatus(data.invite); if (data.invite.status === 'pending') invitePoll = setInterval(pollInvite, 10000); } catch (inviteError) { showSection('registration'); $('#register-error').textContent = inviteError.message; } } else { const initialSection = new URLSearchParams(location.search).get('mode') === 'login' ? 'login' : 'registration'; showSection(initialSection === 'registration' ? 'entry' : initialSection); if (error.status !== 401) $('#login-error').textContent = error.message; } } })();
+  </script>
+</body>
+</html>

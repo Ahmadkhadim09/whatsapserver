@@ -1,0 +1,25 @@
+const assert = require("assert");
+const fs = require("fs");
+
+const source = fs.readFileSync("./server.js", "utf8");
+assert(source.includes("function finalBookingConfirmationText"), "يوجد مسار مستقل لتأكيد التثبيت النصي");
+assert(source.includes("async function sendFinalBookingConfirmation"), "إرسال التأكيد النصي بمهلة آمنة");
+assert(source.includes("تم تثبيت الحجز"), "التأكيد يبدأ بالعبارة المحددة");
+assert(source.includes("اسم المنفذ: ${String(executorName || \"غير مسجل\")}"), "التأكيد يعرض اسم المنفذ");
+assert(source.includes("رقم الرحلة: ${normalizedOrderNo}"), "التأكيد يعرض رقم الرحلة");
+assert(source.includes("text.match(/رقم الرحلة:\\s*#?(\\d+)/)"), "محلل التأكيد يقبل الرقم مع # أو دونها");
+assert(!source.includes("downloaderName || \"غير مسجل\""), "التأكيد لا يعرض اسم المنزل");
+assert(source.includes("function finalBookingConfirmationOrderNo"), "يمكن تتبع رقم الطلب من رسالة التثبيت");
+assert(source.includes("function finalBookingCancellationText"), "يوجد نص مستقل للرفض أو الإلغاء");
+assert(source.includes("🏠 المنزل: ${downloaderName}"), "الإلغاء يعرض اسم المنزل");
+assert(source.includes("🚕 المنفذ: ${executorName}"), "الإلغاء يعرض اسم المنفذ");
+assert(source.includes("🔴 إلغاء الحجز #${order.order_no}"), "الإلغاء يعرض رقم الحجز");
+assert(source.includes("📍 ${order.origin || \"غير محدد\"} ← ${order.destination || \"غير محدد\"}"), "الإلغاء يعرض المسار");
+assert(source.includes("💰 ${money(order.price_cents)} JOD"), "الإلغاء يعرض قيمة الحجز");
+assert(source.includes("↩️ عُكست التسوية ولا توجد عمولة."), "الإلغاء يوضح عكس التسوية وعدم وجود عمولة");
+assert(source.includes("Image booking cards are disabled"), "بطاقات الصور معطلة");
+assert(!source.includes("sendFinalBookingCard("), "لا يوجد إرسال لبطاقة صورة عند تثبيت الطلب");
+assert(!source.includes('client.sendMessage(target.from, `تم تثبيت الطلب:'), "لا توجد رسالة مطولة خارج التأكيد المختصر");
+assert(!source.includes('sendGroupBrandedMessage(groupId, "تم تسجيل الطلب"'), "لا يوجد رد عند تنزيل الطلب");
+assert(!source.includes('sendGroupBrandedMessage(groupId, "بانتظار اعتماد كابتن تنزيل الطلب"'), "لا يوجد رد عند كتابة تم");
+console.log("silent intermediate replies and named Waslni Now booking confirmation guardrails verified");

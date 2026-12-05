@@ -1,0 +1,17 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const server = fs.readFileSync('server.js', 'utf8');
+const owner = fs.readFileSync('public/index.html', 'utf8');
+const captain = fs.readFileSync('public/captain.html', 'utf8');
+assert.match(server, /const COMPANY_BRAND_NAME = "وصلني الآن"/);
+assert.match(server, /const COMPANY_BRAND_ENGLISH = "WASLNI NOW"/);
+assert.match(server, /`┃ \$\{COMPANY_BRAND_NAME\} \| بوابة التشغيل الرسمية`/);
+assert.match(owner, /وصلني الآن/);
+assert.match(captain, /وصلني الآن/);
+assert.doesNotMatch(server, /العزوة/);
+assert.doesNotMatch(owner, /العزوة/);
+assert.doesNotMatch(captain, /العزوة/);
+assert.doesNotMatch(server, /شركة الجراح/);
+assert.doesNotMatch(owner, /شركة الجراح/);
+assert.doesNotMatch(captain, /<strong>الجراح<\/strong>/);
+console.log('Waslni Now branding guardrails verified');

@@ -1,0 +1,36 @@
+const assert = require('assert');
+const fs = require('fs');
+
+const server = fs.readFileSync('./server.js', 'utf8');
+const owner = fs.readFileSync('./public/index.html', 'utf8');
+const captain = fs.readFileSync('./public/captain.html', 'utf8');
+
+assert(!server.includes("req.session.user = { role: 'admin'"), 'no fake admin session middleware');
+assert(server.includes('CREATE TABLE IF NOT EXISTS captain_phone_aliases'), 'captain aliases are persisted');
+assert(server.includes('CREATE TABLE IF NOT EXISTS captain_auth_challenges'), 'WhatsApp OTP challenges are persisted');
+assert(server.includes('CREATE TABLE IF NOT EXISTS captain_merge_history'), 'captain merges are audited');
+assert(server.includes('CREATE TABLE IF NOT EXISTS order_settlements'), 'financial settlements have a dedicated table');
+assert(server.includes('order_id INTEGER NOT NULL UNIQUE'), 'each order can have only one settlement');
+assert(server.includes('idx_wallet_ledger_idempotency'), 'wallet adjustments have a unique idempotency index');
+assert(!server.includes('app.post("/api/captain/whatsapp/request-code"'), 'alternate WhatsApp-code login cannot request a code');
+assert(!server.includes('app.post("/api/captain/whatsapp/verify"'), 'alternate WhatsApp-code login verification alias is retired');
+assert(server.includes('app.post("/api/captain/group-access/verify"'), 'the separate one-time-link OTP verification remains available');
+assert(server.includes('app.get("/api/admin/captains/:id/merge-preview"'), 'captain merge has a dry preview');
+assert(server.includes('app.post("/api/admin/captains/:id/merge"'), 'captain accounts can be merged safely');
+assert(server.includes('await db.backup(path.join(backupDir, backupName))'), 'destructive/history operations create a SQLite backup');
+assert(server.includes('app.post("/api/admin/group/import-confirmed-orders"'), 'confirmed group orders can be imported');
+assert(server.includes('app.post("/api/admin/orders/reconcile-captains"'), 'historical orders can be reconciled to captain accounts');
+assert(server.includes('settlement_state=\'settled\''), 'settled orders are explicitly marked');
+assert(owner.includes('إدارة الكباتن'), 'owner navigation exposes captain management');
+assert(owner.includes('تسجيل مثبتات آخر 24 ساعة'), 'owner UI exposes 24-hour confirmed-order import');
+assert(owner.includes('الحسابات المفعلة'), 'owner UI shows active captain accounts');
+assert(owner.includes('دمج حساب'), 'owner UI exposes audited merge action');
+assert(captain.includes('id="reg-login-policy"') && captain.includes('رقم الهاتف المحلي') && captain.includes('07'), 'registration advertises local-phone-only login');
+assert(!captain.includes('id="reg-auth-method"'), 'registration cannot choose a different PIN/authentication policy');
+assert(captain.includes('id="phone"'), 'captain login accepts the registered phone');
+assert(!captain.includes('id="pin"'), 'captain manual login no longer displays a PIN field');
+assert(!captain.includes('whatsapp-login-btn'), 'the legacy WhatsApp OTP login button is removed');
+assert(!captain.includes('/api/captain/whatsapp/request-code'), 'the legacy WhatsApp OTP request is not called by the Captain UI');
+assert(captain.includes('لا تحتاج إلى PIN أو رمز تحقق') && captain.includes('يفحص النظام عضويتك في القروب الرسمي تلقائيًا'), 'manual phone login checks current official-group membership without a PIN or OTP');
+assert(!captain.includes('id="login-auth-method"'), 'captain login has no second authentication selector');
+console.log('captain management, authentication, and historical-order guardrails verified');

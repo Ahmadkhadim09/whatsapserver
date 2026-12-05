@@ -1,52 +1,97 @@
-# Self-Hosted WhatsApp Contact Form Server (whatsapp-web.js + Docker)
+# نظام شركة الجراح للنقل والخدمات اللوجستية
 
-Sends you a WhatsApp message whenever someone submits your portfolio's contact form — fully self-owned, no CallMeBot, no Meta developer account.
+هذه النسخة تطوّر بوت واتساب الحالي إلى نواة تشغيلية لنظام نقل،تبدأ البيانات نظيفة من دون طلبات أو أرصدة وهمية. تحفظ الخدمة حالة البوت، الطلبات، الرسائل، المستخدمين، المحافظ، بطاقات الشحن، والتدقيق المالي في مجلد االبيانات
 
-## Why Docker
+نظام حجز التوصيلات - 3 خطوات
 
-Earlier attempts to deploy this directly on Render/Railway without Docker repeatedly failed because Puppeteer's Chromium download step is flaky in cloud build environments (corrupted downloads, silent skips, cache issues). This version uses Docker with the **official Puppeteer image**, which already has Chrome pre-installed — eliminating the download step (and its failures) entirely.
+عندي قروب البيانات، بدي تعتبر الحجز بصير على 3 خطوات بالترتيب:
 
-## Files
-- `server.js` — the Express + whatsapp-web.js server
-- `package.json` — dependencies
-- `Dockerfile` — builds a container with Chrome pre-installed
-- `index.html` — a ready-to-open test page with the contact form wired up
-- `frontend-example.html` / `portfolio-contact-script.html` — snippets to copy into your real site
-- `.gitignore` — excludes `node_modules/`, `session/` (your WhatsApp login — never commit this), and `.env`
+الخطوة 1 - عرض الحجز:
+اذا مستخدم في الجروب كتب رسالة جديدة، وكلمة السعر كانت في أول سطر من الرسالة، مثل: (اجاره، اجرة، السعر، دنانير، دينار، رقم + د) اعتبرها هاي هي بداية الحجز واحفظ الـ ID تبع صاحب الرسالة واعتبره صاحب العرض.
 
-## 1. Test locally (optional — Docker required for this step)
+الخطوة 2 - طلب الحجز:
+الخطوة الثانية لازم تكون Reply على رسالة الخطوة 1.
+اذا مستخدم ثاني مختلف عن صاحب العرض عمل Reply على رسالة العرض وكتب فيها (تم، تم معك، محجوز، Mark) اعتبرها هاي طلب حجز واحفظ الـ ID تبع اللي عمل الـ Reply واعتبره طالب الحجز.
 
-If you have Docker Desktop installed:
+الخطوة 3 - تأكيد الحجز:
+الخطوة الثالثة هي التأكيد. لازم نفس صاحب العرض الأصلي (تبع الخطوة 1) يعمل Like / تفاعل قلب / 👍 على رسالة الـ Reply اللي في الخطوة 2.
+اذا صار هاد الـ Like من صاحب العرض نفسه، اعتبر الحجز مكتمل وتم بنجاح بين صاحب العرض وطالب الحجز.
+
+شروط مهمة للبوت:
+1. لازم الترتيب يكون 1 ثم 2 ثم 3، اي اشي خارج الترتيب تجاهله. 2. صاحب الخطوة 2 لازم يكون شخص ثاني غير صاحب الخطوة 1. 3. صاحب الـ Like في الخطوة 3 لازم يكون هو نفسه صاحب الخطوة 1. 
+النص البرمجي (المنطق):
+IF message CONTAINS price IN first_line -> SAVE as offer + offer_owner
+IF new_message IS reply_to(offer) AND sender != offer_owner AND text IN ["تم", "Mark"] -> SAVE as request
+IF offer_owner REACTS with Like TO request -> BOOKING = CONFIRMED
+
+التسوية المالية: يُخصم من محفظة الكابتن المنفّذ 15% إجمالًا؛ منها 12.5% حصة الكابتن الأول الذي نزّل الطلب و2.5% حصة الشركة. قيمة الرحلة الخارجية لا تُضاف إلى محفظة الكابتن المنفّذ.
+
+تولّد الشركة بطاقة شحن بقيمة محددة، ويكون الكود أحادي الاستخدام بصيغة `FD-5JD-XXXX`. عند الاستبدال تضاف قيمة البطاقة إلى محفظة المستخدم مرة واحدة فقط، مع تسجيل المرجع والرصيد بعد العملية.
+
+## الإعدادات المطلوبة
+
+انسخ `.env.example` إلى `.env` أو أضف القيم نفسها في إعدادات المنصة. يجب تغيير `ADMIN_TOKEN` إلى قيمة طويلة عشوائية وعدم وضعها في GitHub. أبقِ `QR_PUBLIC=false` في الإنتاج، واستخدم رمز الإدارة عبر ترويسة `Authorization: Bearer <ADMIN_TOKEN>` عند فتح `/qr` أو استدعاء مسارات الإدارة.
+
+يجب حفظ `/app/data` على Volume دائم في Railway أو على القرص الدائم في السيرفر؛ فهذا المجلد يحتوي على جلسة واتساب وقاعدة البيانات. حذف المجلد يفصل الحساب ويمسح البيانات المحلية، لذلك لا يتم ذلك إلا بعد نسخة احتياطية.
+
+## المسارات
+
+| المسار | الوظيفة |
+|---|---|
+| `/` | لوحة العرض العربية |
+| `/health` | فحص الخدمة |
+| `/status` | حالة الاتصال والقروب |
+| `/qr` | رمز ربط واتساب، محمي افتراضيًا |
+| `/code` | كود ربط رقمي، محمي افتراضيًا |
+| `/api/admin/groups` | قراءة قروبات الحساب بعد الاتصال |
+| `/api/admin/group` | تفعيل قروب محدد بواسطة معرّفه |
+| `/api/admin/group/sync-captains` | إضافة الكباتن النشطين إلى القروب المفعّل وإرسال رابط حساب الكابتن لهم |
+| `/api/admin/group/register-members` | تسجيل أعضاء القروب ككباتن، مع تجاهل البوت والأدوار الموجودة، وإرسال رابط الدخول لهم |
+| `/api/admin/group-messages` | قراءة آخر الرسائل النصية المسجلة من القروب المفعّل، بحد أقصى 200 رسالة للطلب |
+| `/api/admin/cards` | إصدار بطاقة شحن |
+| `/api/redeem` | استبدال بطاقة شحن للمستخدم |
+| `/api/admin/overview` | ملخص الشركة |
+| `/api/admin/orders` | الطلبات |
+| `/api/admin/wallets` | المحافظ |
+| `/api/admin/send` | إرسال رسالة إداريًا بعد التحقق |
+| `POST /api/admin/logout` | فصل جلسة WhatsApp ومسح ملفاتها ثم إعادة الاتصال؛ يتطلب المالك والتأكيد النصي `CLEAR_WHATSAPP_SESSION_AND_RECONNECT` |
+| `GET /api/admin/whatsapp/clear-session` | متوقف ويرجع 405 بلا أثر جانبي؛ لا تستخدم رابط GET لمسح الجلسة |
+| `POST /api/admin/whatsapp/archive-session` | أرشفة ملفات جلسة WhatsApp وإعادة الاتصال دون حذف الملفات؛ يتطلب المالك والتأكيد النصي `ARCHIVE_WHATSAPP_SESSION_AND_RECONNECT`، ويتقبّل اختياريًا `includeActiveProfile: true` |
+| `GET /api/admin/whatsapp/qr-live.png` | لقطة مباشرة لنافذة اقتران واتساب داخل الخدمة أثناء الربط الأول؛ محمية بنفس حماية `/qr-main` (جلسة مدير أو منحة QR مؤقتة عبر `?access=`)، ولا تعرض أي رمز نصي |
+
+عندما تُظهر صفحة واتساب شاشة QR لكن العملية تبقى على `initialize: Waiting failed` ولا يُطلق أي QR (لأن نموذج اتصال واتساب ويب لا يصل إلى حالة `UNPAIRED` التي ينتظرها الكتاب)، يمرر المالك `includeActiveProfile: true` مع نص التأكيد فتنُقل ملفات الجلسة الحالية نفسها — إعادة تسمية فقط إلى `.archived-sessions` داخل `AUTH_PATH` مع مسار `restoreTo` لكل مجلد، ولا يُحذف أي شيء — ليبدأ العميل من ملف نظيف ويظهر QR قابل للمسح. بدون هذا الحقل يبقى السلوك القديم حرفيًا: الملفات القديمة تُؤرشف وملف الجلسة الحالي يبقى في مكانه. المسار مقيّد بالمالك، ومحدود بثلاث طلبات لكل عنوان، ويرفض بـ 409 أثناء وجود جلسة متصلة، ويرفض إعادة الاتصال حتى تظهر QR.
+
+في إصدارات واتساب ويب الحديثة (`2.3000.x`) لا تنتمي المشكلة إلى الجلسة ولا إلى الجهاز: الصفحة ترسم رمز اقتران حقيقيًا داخل الحاوية، لكن `window.require('WAWebSocketModel')` يبقى بلا حالة قبل أول اقتران لأن وحدات الحساب (`WAWebContactCollection` و`WAWebSentinel` و`WAWebSyncBootstrap` وغيرها) تُعرَّف فقط بعد الاقتران، فلا تعبر بوابة الكتاب ولا يسجّل مستمع `qr` إطلاقًا. لهذا تعرض `/qr-main` الآن لقطة حيّة لنافذة الاقتران نفسها (`/api/admin/whatsapp/qr-live.png`، تتحدث كل ثانيتين) بدل شاشة انتظار دائمة؛ الصورة هي نفسها ما تقرأه كاميرا الهاتف، ولا تقرأ الخدمة أي نص رمز ولا تخزّنه، وتُمسح اللقطة من الذاكرة عند `authenticated` أو عند إعادة التشغيل. لكي يبقى الانتظار كافيًا لعملية المسح، تُضبط `WHATSAPP_AUTH_TIMEOUT_MS` (سقفه نصف `WHATSAPP_INIT_TIMEOUT_MS` ناقص 30 ثانية) عبر متغيرات البيئة مثل `WHATSAPP_INIT_TIMEOUT_MS=600000` و`WHATSAPP_AUTH_TIMEOUT_MS=240000`؛ بعد نجاح المسح تكمل الدورة نفسها وتحفظ الجلسة دون أي إجراء إضافي.
+
+## نشر Railway
+
+اربط المستودع `aljarrahmahmoud15-tech/whatsapserver` بآخر نسخة، وتأكد أن أمر التشغيل هو `node server.js`. أنشئ Volume على المسار `/app/data`، وأضف متغيرات البيئة، ثم انتظر أن تصبح الخدمة سليمة. أثناء أول ربط فقط يمكن فتح `/qr` باستخدام رمز الإدارة. بعد نجاح الاتصال أبقِ الجلسة محفوظة؛ مسحها أو أرشفتها إجراء صيانة للمالك فقط ويتطلب تأكيدًا نصيًا صريحًا.
+
+بعد الاتصال، اربط القروب إداريًا بمعرّفه الذي ينتهي بـ `@g.us` عبر `/api/admin/group`. إذا تعذّر استخراج المعرّف من قائمة القروبات، يمكن لمالك القروب المصرّح له إرسال `#اعتماد` داخل القروب من حساب إداري غير حساب البوت؛ أما إرسال الأمر من رقم البوت المعتمد (يُدار من إعدادات السيرفر) فأصبح مدعومًا عبر رسالة صادرة من الحساب الأساسي بعد نشر هذه النسخة. لا يعتمد النظام على اسم القروب وحده لأن الأسماء قد تتكرر.
+
+## قواعد الأمان
+
+لا توجد مسارات عامة للإرسال أو تسجيل الخروج. لا تُضاف بيانات تجريبية إلى قاعدة البيانات. يجب تأمين نطاق الإدارة خلف HTTPS، وعدم نشر `ADMIN_TOKEN` أو أي بيانات تفويض GitHub/Hostinger أو جلسة واتساب. قبل ربط القروب الحقيقي اختبر على قروب داخلي صغير أو في وقت توقف، ثم راقب `/status` وسجلات الخدمة.
+
+## نشر Render الإنتاجي
+
+1. أنشئ متغيرات البيئة في Render، ولا تضع الأسرار في GitHub أو في `.env` committed. استخدم قيمة قوية لـ `ADMIN_TOKEN`، مثل `openssl rand -base64 32`، واجعل `QR_PUBLIC=false` و`NODE_ENV=production` و`PORT=10000` و`PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium`.
+2. أضف Persistent Disk بحجم 1GB على الأقل إلى المسار `/app/data`. تحفظ الخدمة جلسة WhatsApp Web.js وقاعدة SQLite تحت هذا المسار؛ من دون القرص ستحتاج إلى مسح QR بعد كل نشر.
+3. استخدم Dockerfile الموجود في المستودع، واضبط Health Check Path إلى `/health`، وفَعّل Auto-Deploy من فرع `main`.
+4. نفّذ النشر وانتظر أن يعيد `/health` استجابة HTTP 200. راقب `/status` وسجلات الخدمة لأي فشل في Chromium أو إغلاق للجلسة.
+5. أثناء الربط الأول افتح `https://YOUR-SERVICE.onrender.com/qr?token=ADMIN_TOKEN`، أو أرسل `Authorization: Bearer ADMIN_TOKEN`؛ يدعم المسار الطريقتين. امسح الرمز من WhatsApp عبر الأجهزة المرتبطة.
+6. بعد نجاح الربط، غيّر `QR_PUBLIC` إلى `false`، وأبقِ `ADMIN_TOKEN` سريًا. لا تشارك رابط QR أو الرمز في قنوات عامة.
+
+### NEXORA Ride OTP relay
+
+يستقبل المسار الداخلي `POST /api/internal/nexora/otp` طلبات OTP من خدمة NEXORA Ride فقط عبر رأس `x-nexora-secret` المطابق للمتغير `NEXORA_SECRET`. يقبل المسار أرقام الأردن الصحيحة ورسائل رمز NEXORA Ride ذات الستة أرقام فقط، ويطبق محدد معدل مستقلًا؛ لا تستخدمه كواجهة إرسال عامة ولا تضع السر في GitHub أو السجلات. يرسل V27 الطلب بصيغة `{phone,text}` إلى `https://whatsapserver-2.onrender.com/api/internal/nexora/otp`.
+
+### فحص سريع
+
 ```bash
-docker build -t whatsapp-server .
-docker run -p 3000:3000 -e NOTIFY_NUMBER=923139401824 whatsapp-server
+curl -i https://YOUR-SERVICE.onrender.com/health
+curl -i -H "Authorization: Bearer $ADMIN_TOKEN" https://YOUR-SERVICE.onrender.com/qr
+curl -i "https://YOUR-SERVICE.onrender.com/qr?token=$ADMIN_TOKEN"
 ```
-Watch the terminal for the QR code, scan it with WhatsApp (Linked Devices → Link a Device), wait for `WhatsApp client is ready.`
 
-If you don't have Docker locally, that's fine — skip straight to deploying, since Railway/Render build the Docker image for you in the cloud.
-
-## 2. Deploy on Railway (recommended)
-
-1. Push this whole folder to a GitHub repo (make sure `.gitignore` is committed **before** your first `git add .`, so `node_modules/` and `session/` never get tracked).
-2. Go to railway.app → **New Project → Deploy from GitHub repo** → select your repo.
-3. Railway auto-detects the `Dockerfile` and builds from it — no build/start command configuration needed.
-4. Add an environment variable:
-   ```
-   NOTIFY_NUMBER=923139401824
-   ```
-5. Deploy, then open the **Deploy Logs** — the QR code prints there. Scan it with your phone.
-6. Wait for `WhatsApp client is ready.` in the logs.
-7. Copy your public URL (something like `https://your-app.up.railway.app`).
-
-## 3. Connect your live portfolio
-
-In your portfolio's contact form script, set:
-```js
-const ENDPOINT = 'https://your-app.up.railway.app/send-whatsapp';
-```
-Redeploy your portfolio with that change.
-
-## Notes / limitations
-- This is unofficial automation of WhatsApp Web, not Meta's official API — fine for a low-traffic contact form, but don't use it for bulk/marketing messages.
-- Check whether your host gives persistent disk storage for the `session/` folder — without it, a redeploy wipes your login and you'll need to rescan the QR code.
-- Free tiers on most hosts spin down after inactivity, causing the first request after idle time to be slow.
+تطبق الخدمة محدد معدل عام على مسارات `/api/*` بالإضافة إلى الحدود الأشد للمسارات الحساسة. كما أنها تعيد محاولة الاتصال بعد `disconnected` أو أخطاء دورة حياة Chromium، وتغلق العميل وقاعدة البيانات بشكل سليم عند `SIGTERM` و`SIGINT`.
